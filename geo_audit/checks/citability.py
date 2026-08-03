@@ -68,7 +68,10 @@ def _noter_hierarchie(soup: BeautifulSoup, findings: list[Finding]) -> int:
     titres = soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])
     niveaux = [int(titre.name[1]) for titre in titres]
     nb_h1 = niveaux.count(1)
-    saut = any(suivant - courant > 1 for courant, suivant in zip(niveaux, niveaux[1:]))
+    # Les deux séquences sont volontairement décalées d'un cran : on compare
+    # chaque niveau de titre à celui qui le suit.
+    paires = zip(niveaux, niveaux[1:], strict=False)
+    saut = any(suivant - courant > 1 for courant, suivant in paires)
 
     if nb_h1 == 1 and not saut:
         findings.append(Finding("ok", "Hiérarchie des titres cohérente, un seul H1."))
