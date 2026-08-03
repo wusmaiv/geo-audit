@@ -1,5 +1,6 @@
 [project]
-name = "geo-audit"
+# « geo-audit » est déjà pris sur PyPI ; la commande installée reste geo-audit.
+name = "geo-audit-cli"
 version = "0.1.0"
 description = "Audit a page's visibility to generative search engines (AI Overviews, ChatGPT, Perplexity, Claude)."
 readme = "README.md"
